@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>BlockBlast Solver</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=League+Spartan:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="app">
+      <h1>BlockBlast Solver</h1>
+      <p class="subtitle">Tap your board, choose 3 pieces, then calculate best sequence.</p>
+
+      <section class="board-section card">
+        <h2>Current Board</h2>
+        <div id="board" class="board" aria-label="8 by 8 board"></div>
+      </section>
+
+      <section class="pieces-section card">
+        <h2>Pieces</h2>
+        <div class="piece-slots" id="piece-slots"></div>
+      </section>
+
+      <section class="controls">
+        <button id="calculate-btn" class="btn primary">Calculate</button>
+        <button id="clear-board-btn" class="btn">Clear Board</button>
+        <button id="reset-btn" class="btn">Reset All</button>
+      </section>
+
+      <section class="results-section card">
+        <h2>Solution Steps</h2>
+        <p id="result-message" class="result-message">Enter board and pieces to calculate.</p>
+        <div id="results" class="results"></div>
+      </section>
+    </main>
+
+    <dialog id="piece-dialog" class="piece-dialog">
+      <form method="dialog" class="dialog-layout">
+        <header class="dialog-header">
+          <h3 id="piece-dialog-title">Select Piece</h3>
+          <button class="btn close-btn" value="cancel" type="submit">Close</button>
+        </header>
+
+        <div class="filters">
+          <label>
+            Height
+            <select id="height-filter">
+              <option value="all">All</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </label>
+          <label>
+            Width
+            <select id="width-filter">
+              <option value="all">All</option>
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+            </select>
+          </label>
+        </div>
+
+        <div id="piece-gallery" class="piece-gallery"></div>
+      </form>
+    </dialog>
+
+    <script type="module" src="app.js"></script>
+  </body>
+  </html>
